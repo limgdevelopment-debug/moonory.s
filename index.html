@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MOONORY | Астрологическое бюро</title>
+    <!-- Подключаем шрифты: Playfair Display (для заголовков) и Montserrat (для текста) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- 1. ПЕРЕМЕННЫЕ И БАЗОВЫЕ НАСТРОЙКИ --- */
+        :root {
+            --bg-dark: #181B25;      /* Основной темный фон */
+            --bg-card: #232732;      /* Фон карточек чуть светлее */
+            --text-main: #EBE9E0;    /* Слоновая кость (текст) */
+            --gold: #D4AF37;         /* Золотой акцент */
+            --gold-hover: #F4CF57;   /* Светлое золото для ховера */
+            --border: rgba(235, 233, 224, 0.15); /* Тонкие линии */
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            font-family: 'Montserrat', sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 400;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: 0.3s ease;
+        }
+
+        ul { list-style: none; }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Кнопки */
+        .btn {
+            display: inline-block;
+            padding: 12px 32px;
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            text-transform: uppercase;
+            font-size: 13px;
+            letter-spacing: 1.5px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: transparent;
+        }
+
+        .btn:hover {
+            background-color: var(--gold);
+            color: var(--bg-dark);
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
+        }
+
+        .btn-fill {
+            background-color: var(--text-main);
+            color: var(--bg-dark);
+            border: 1px solid var(--text-main);
+        }
+        .btn-fill:hover {
+            background-color: transparent;
+            color: var(--text-main);
+        }
+
+        /* --- 2. HEADER (ШАПКА) --- */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(24, 27, 37, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            padding: 20px 0;
+        }
+
+        .nav-wrapper {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+        }
+
+        nav ul {
+            display: flex;
+            gap: 40px;
+        }
+
+        nav a {
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            opacity: 0.8;
+            position: relative;
+        }
+
+        nav a:hover {
+            opacity: 1;
+            color: var(--gold);
+        }
+
+        /* Ссылка на внешний сайт */
+        .external-link {
+            color: var(--gold);
+            border-bottom: 1px dotted var(--gold);
+        }
+        .external-link::after {
+            content: " ↗";
+            font-size: 10px;
+            vertical-align: top;
+        }
+
+        /* --- 3. HERO SECTION (ГЛАВНЫЙ ЭКРАН) --- */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            /* Градиент имитирующий ночное небо */
+            background: radial-gradient(circle at center, #2e3545 0%, var(--bg-dark) 70%);
+        }
+
+        /* Анимация луны */
+        .moon-graphic {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: transparent;
+            /* Эффект полумесяца через box-shadow */
+            box-shadow: inset -20px 10px 0 0 var(--text-main);
+            margin: 0 auto 40px;
+            transform: rotate(-15deg);
+            filter: drop-shadow(0 0 15px rgba(235, 233, 224, 0.3));
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(-15deg); filter: drop-shadow(0 0 15px rgba(235, 233, 224, 0.3)); }
+            50% { transform: translateY(-15px) rotate(-15deg); filter: drop-shadow(0 0 35px rgba(235, 233, 224, 0.5)); }
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            letter-spacing: -1px;
+        }
+        
+        .hero h1 span {
+            display: block;
+            font-size: 1.5rem;
+            font-family: 'Montserrat', sans-serif;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            opacity: 0.7;
+            font-weight: 300;
+        }
+
+        .hero p {
+            max-width: 600px;
+            margin: 0 auto 40px;
+            font-size: 1.1rem;
+            opacity: 0.8;
+            font-weight: 300;
+        }
+
+        /* --- 4. УСЛУГИ --- */
+        .section {
+            padding: 100px 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .section-header h2 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border);
+            padding: 40px 30px;
+            text-align: center;
+            transition: 0.4s;
+            position: relative;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--gold);
+        }
+
+        .service-icon {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: var(--gold);
+        }
+
+        .service-card h3 {
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+
+        .service-card p {
+            font-size: 0.95rem;
+            opacity: 0.7;
+            margin-bottom: 25px;
+        }
+
+        .price {
+            display: block;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            color: var(--gold);
+            margin-bottom: 20px;
+        }
+
+        /* --- 5. ЖУРНАЛ (6 БАННЕРОВ) --- */
+        .journal-section {
+            background-color: #1c202b;
+        }
+
+        .articles-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-auto-rows: 350px;
+            gap: 15px;
+        }
+
+        .article-item {
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            border: 1px solid var(--border);
+        }
+
+        .article-img {
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            filter: brightness(0.7);
+        }
+
+        .article-item:hover .article-img {
+            transform: scale(1.1);
+            filter: brightness(0.5);
+        }
+
+        .article-content {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 30px;
+            z-index: 2;
+        }
+
+        .article-tag {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--gold);
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .article-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            line-height: 1.2;
+            color: #fff;
+        }
+
+        /* Заглушки для картинок */
+        .bg-1 { background-image: url('https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=600&q=80'); }
+        .bg-2 { background-image: url('https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=600&q=80'); }
+        .bg-3 { background-image: url('https://images.unsplash.com/photo-1632517594957-679901490231?auto=format&fit=crop&w=600&q=80'); }
+        .bg-4 { background-image: url('https://images.unsplash.com/photo-1507608616759-54f48f0af0ee?auto=format&fit=crop&w=600&q=80'); }
+        .bg-5 { background-image: url('https://images.unsplash.com/photo-1600609842388-3e9a4f2913b8?auto=format&fit=crop&w=600&q=80'); }
+        .bg-6 { background-image: url('https://images.unsplash.com/photo-1518531933037-9a8473035e52?auto=format&fit=crop&w=600&q=80'); }
+
+
+        /* --- 6. ПРОГНОЗЫ (ГОРОСКОП) --- */
+        .zodiac-grid {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr); /* 6 в ряд на десктопе */
+            gap: 20px;
+        }
+
+        .zodiac-item {
+            text-align: center;
+            padding: 30px 10px;
+            border: 1px solid var(--border);
+            cursor: pointer;
+            transition: 0.3s;
+            background: rgba(255,255,255,0.01);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .zodiac-item:hover {
+            border-color: var(--gold);
+            background: rgba(212, 175, 55, 0.05);
+        }
+
+        /* Старый класс для текстовых иконок (оставим для тех, кто еще не загружен) */
+        .zodiac-icon {
+            font-size: 2.5rem;
+            display: block;
+            margin-bottom: 15px;
+            font-family: serif; 
+        }
+
+        /* Новый класс для картинок-значков */
+        .zodiac-img {
+            width: 80px; /* Размер иконки */
+            height: 80px;
+            object-fit: contain;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .zodiac-name {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+
+        /* --- 7. МОДАЛЬНОЕ ОКНО --- */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 2000;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .modal-window {
+            background: var(--bg-card);
+            border: 1px solid var(--gold);
+            max-width: 500px;
+            width: 100%;
+            padding: 40px;
+            position: relative;
+            text-align: center;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--text-main);
+            opacity: 0.5;
+        }
+        .close-modal:hover { opacity: 1; }
+
+        .modal-title {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            font-family: 'Playfair Display', serif;
+            color: var(--gold);
+        }
+
+        .modal-date {
+            display: block;
+            margin-bottom: 20px;
+            font-size: 0.9rem;
+            opacity: 0.6;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .modal-text {
+            font-size: 1rem;
+            line-height: 1.7;
+        }
+
+        /* --- 8. FOOTER --- */
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 60px 0;
+            text-align: center;
+            font-size: 0.9rem;
+            opacity: 0.7;
+        }
+
+        .footer-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+        }
+
+        .social-links {
+            margin-bottom: 30px;
+        }
+        .social-links a {
+            margin: 0 15px;
+            border-bottom: 1px solid transparent;
+        }
+        .social-links a:hover {
+            border-bottom-color: var(--text-main);
+        }
+
+        /* --- АДАПТИВНОСТЬ (МОБИЛЬНЫЕ) --- */
+        @media (max-width: 900px) {
+            .articles-grid {
+                grid-template-columns: repeat(2, 1fr); /* 2 колонки на планшете */
+            }
+            .zodiac-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .hero h1 { font-size: 2.5rem; }
+            .nav-wrapper { flex-direction: column; }
+            nav ul { margin-top: 20px; gap: 20px; flex-wrap: wrap; justify-content: center;}
+            .articles-grid { grid-template-columns: 1fr; } /* 1 колонка на телефоне */
+            .zodiac-grid { grid-template-columns: repeat(3, 1fr); }
+            .service-card { padding: 30px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Шапка сайта -->
+    <header>
+        <div class="container nav-wrapper">
+            <div class="logo">MOONORY</div>
+            <nav>
+                <ul>
+                    <li><a href="#forecasts">Прогнозы</a></li>
+                    <li><a href="#articles">Статьи</a></li>
+                    <li><a href="#services">Услуги</a></li>
+                    <li><a href="https://example.com" target="_blank" class="external-link">Расчет натальной карты</a></li>
+                </ul>
+            </nav>
+            <!-- Кнопка "Записаться" полностью удалена -->
+        </div>
+    </header>
+
+    <!-- Главный экран -->
+    <section class="hero">
+        <div class="container">
+            <!-- Графическая луна -->
+            <div class="moon-graphic"></div>
+            <h1>
+                <span>Астрологическое бюро</span>
+                Навигация по<br>вашей судьбе
+            </h1>
+            <p>Синтез древних знаний и современной психологии.<br>Мы не предсказываем фатум, мы даем карту местности.</p>
+        </div>
+    </section>
+
+    <!-- Секция Прогнозов -->
+    <section id="forecasts" class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Прогноз на месяц</h2>
+                <p style="opacity: 0.7;">Выберите свой знак зодиака</p>
+            </div>
+
+            <div class="zodiac-grid">
+                <!-- 1. Овен -->
+                <div class="zodiac-item" onclick="openForecast('Овен')">
+                    <img src="1.Aries.jpg" alt="Овен" class="zodiac-img" onerror="this.onerror=null; this.src='https://placehold.co/100/232732/D4AF37?text=♈';">
+                    <span class="zodiac-name">Овен</span>
+                </div>
+                <!-- 2. Телец -->
+                <div class="zodiac-item" onclick="openForecast('Телец')">
+                    <img src="2.Taurus.jpg" alt="Телец" class="zodiac-img" onerror="this.onerror=null; this.src='https://placehold.co/100/232732/D4AF37?text=♉';">
+                    <span class="zodiac-name">Телец</span>
+                </div>
+                <!-- 3. Близнецы -->
+                <div class="zodiac-item" onclick="openForecast('Близнецы')">
+                    <img src="3.Gemini.jpg" alt="Близнецы" class="zodiac-img" onerror="this.onerror=null; this.src='https://placehold.co/100/232732/D4AF37?text=♊';">
+                    <span class="zodiac-name">Близнецы</span>
+                </div>
+                <!-- 4. Рак -->
+                <div class="zodiac-item" onclick="openForecast('Рак')">
+                    <img src="4.Cancer.jpg" alt="Рак" class="zodiac-img" onerror="this.onerror=null; this.src='https://placehold.co/100/232732/D4AF37?text=♋';">
+                    <span class="zodiac-name">Рак</span>
+                </div>
+                <!-- 5. Лев -->
+                <div class="zodiac-item" onclick="openForecast('Лев')">
+                    <img src="5.Leo.jpg" alt="Лев" class="zodiac-img" onerror="this.onerror=null; this.src='https://placehold.co/100/232732/D4AF37?text=♌';">
+                    <span class="zodiac-name">Лев</span>
+                </div>
+                <!-- 6. Дева -->
+                <div class="zodiac-item" onclick="openForecast('Дева')">
+                    <img src="6.Virgo.jpg" alt="Дева" class="zodiac-img" onerror="this.onerror=null; this.src='https://placehold.co/100/232732/D4AF37?text=♍';">
+                    <span class="zodiac-name">Дева</span>
+                </div>
+                <!-- 7. Весы -->
+                <div class="zodiac-item" onclick="openForecast('Весы')">
+                    <img src="7.Libra.jpg" alt="Весы" class="zodiac-img" onerror="this.onerror=null; this.src='https://placehold.co/100/232732/D4AF37?text=♎';">
+                    <span class="zodiac-name">Весы</span>
+                </div>
+                <!-- 8. Скорпион -->
+                <div class="zodiac-item" onclick="openForecast('Скорпион')">
+                    <img src="8.Scorpio.jpg" alt="Скорпион" class="zodiac-img" onerror="this.onerror=null; this.src='https://placehold.co/100/232732/D4AF37?text=♏';">
+                    <span class="zodiac-name">Скорпион</span>
+                </div>
+                <!-- 9. Стрелец -->
+                <div class="zodiac-item" onclick="openForecast('Стрелец')">
+                    <img src="9.Sagittarius.jpg" alt="Стрелец" class="zodiac-img" onerror="this.onerror=null; this.src='https://placehold.co/100/232732/D4AF37?text=♐';">
+                    <span class="zodiac-name">Стрелец</span>
+                </div>
+                <!-- 10. Козерог -->
+                <div class="zodiac-item" onclick="openForecast('Козерог')">
+                    <img src="10.Capricorn.jpg" alt="Козерог" class="zodiac-img" onerror="this.onerror=null; this.src='https://placehold.co/100/232732/D4AF37?text=♑';">
+                    <span class="zodiac-name">Козерог</span>
+                </div>
+                
+                <!-- 11. Водолей -->
+                <div class="zodiac-item" onclick="openForecast('Водолей')">
+                    <img src="11.Aquarius.jpg" alt="Водолей" class="zodiac-img" onerror="this.onerror=null; this.src='https://placehold.co/100/232732/D4AF37?text=♒';">
+                    <span class="zodiac-name">Водолей</span>
+                </div>
+                <!-- 12. Рыбы -->
+                <div class="zodiac-item" onclick="openForecast('Рыбы')">
+                    <img src="12.Pisces.jpg" alt="Рыбы" class="zodiac-img" onerror="this.onerror=null; this.src='https://placehold.co/100/232732/D4AF37?text=♓';">
+                    <span class="zodiac-name">Рыбы</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Секция Статей (Журнал) -->
+    <!-- Добавлен id="articles" для навигации -->
+    <section id="articles" class="section journal-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Статьи и исследования</h2>
+                <p style="opacity: 0.7;">Заметки о важном</p>
+            </div>
+
+            <div class="articles-grid">
+                <!-- Статья 1 -->
+                <div class="article-item" onclick="openArticle('Энергия затмения')">
+                    <div class="article-img bg-1"></div>
+                    <div class="article-content">
+                        <span class="article-tag">Астро-событие</span>
+                        <div class="article-title">Как пережить коридор затмений без потерь</div>
+                    </div>
+                </div>
+                <!-- Статья 2 -->
+                <div class="article-item" onclick="openArticle('Психология цвета')">
+                    <div class="article-img bg-2"></div>
+                    <div class="article-content">
+                        <span class="article-tag">Стиль</span>
+                        <div class="article-title">Психология цвета: оттенки вашей ауры</div>
+                    </div>
+                </div>
+                <!-- Статья 3 -->
+                <div class="article-item" onclick="openArticle('Магия камней')">
+                    <div class="article-img bg-3"></div>
+                    <div class="article-content">
+                        <span class="article-tag">Минералы</span>
+                        <div class="article-title">Камни-талисманы для водных знаков</div>
+                    </div>
+                </div>
+                <!-- Статья 4 -->
+                <div class="article-item" onclick="openArticle('Ретроградный Меркурий')">
+                    <div class="article-img bg-4"></div>
+                    <div class="article-content">
+                        <span class="article-tag">Планеты</span>
+                        <div class="article-title">Ретроградный Меркурий: инструкция по выживанию</div>
+                    </div>
+                </div>
+                <!-- Статья 5 -->
+                <div class="article-item" onclick="openArticle('Таро недели')">
+                    <div class="article-img bg-5"></div>
+                    <div class="article-content">
+                        <span class="article-tag">Таро</span>
+                        <div class="article-title">Карта недели: что советуют арканы?</div>
+                    </div>
+                </div>
+                <!-- Статья 6 -->
+                <div class="article-item" onclick="openArticle('Лунный календарь')">
+                    <div class="article-img bg-6"></div>
+                    <div class="article-content">
+                        <span class="article-tag">Красота</span>
+                        <div class="article-title">Лунный календарь стрижек на этот месяц</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Секция Услуг -->
+    <section id="services" class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Услуги</h2>
+                <p style="opacity: 0.7;">Инструменты для самопознания</p>
+            </div>
+
+            <div class="services-grid">
+                <!-- Услуга 1 -->
+                <div class="service-card">
+                    <div class="service-icon">✦</div>
+                    <h3>Натальная карта</h3>
+                    <p>Полная "инструкция по применению" вашей личности. Таланты, страхи, кармические задачи и точки роста.</p>
+                    <span class="price">от 5 000 ₽</span>
+                    <a href="https://wa.me/79000000000" class="btn">Заказать</a>
+                </div>
+                <!-- Услуга 2 -->
+                <div class="service-card">
+                    <div class="service-icon">☀</div>
+                    <h3>Соляр (Прогноз на год)</h3>
+                    <p>Персональный сценарий вашего года от дня рождения. Финансы, любовь, карьера — где ждать удачу.</p>
+                    <span class="price">от 7 000 ₽</span>
+                    <a href="https://wa.me/79000000000" class="btn">Заказать</a>
+                </div>
+                <!-- Услуга 3 -->
+                <div class="service-card">
+                    <div class="service-icon">♥</div>
+                    <h3>Синастрия</h3>
+                    <p>Анализ совместимости с партнером. Понимаем причины конфликтов и находим ключи к гармонии.</p>
+                    <span class="price">от 4 000 ₽</span>
+                    <a href="https://wa.me/79000000000" class="btn">Заказать</a>
+                </div>
+                <!-- Услуга 4 (Новая) -->
+                <div class="service-card">
+                    <div class="service-icon">❖</div>
+                    <h3>Обереги</h3>
+                    <p>Индивидуальный подбор натуральных камней и амулетов для защиты вашей энергетики и привлечения удачи.</p>
+                    <span class="price">от 3 000 ₽</span>
+                    <a href="https://wa.me/79000000000" class="btn">Заказать</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Подвал -->
+    <footer>
+        <div class="container">
+            <div class="footer-logo">MOONORY</div>
+            <div class="social-links">
+                <!-- Изменен порядок и названия ссылок -->
+                <a href="#">Threads</a>
+                <a href="#">Telegram</a>
+                <a href="#">Instagram</a>
+            </div>
+            <p style="font-size: 0.8rem;">&copy; 2023 Moonory. Политика конфиденциальности.</p>
+        </div>
+    </footer>
+
+    <!-- Модальное окно (скрыто по умолчанию) -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal-window">
+            <span class="close-modal" onclick="closeModal()">×</span>
+            <div class="modal-date">Прогноз на месяц</div>
+            <h3 class="modal-title" id="modalTitle">Знак</h3>
+            <div class="modal-text" id="modalText">
+                Текст прогноза загружается...
+            </div>
+            <br>
+            <a href="https://wa.me/79000000000" class="btn">Получить полный разбор</a>
+        </div>
+    </div>
+
+    <!-- Скрипты для работы сайта -->
+    <script>
+        // Данные прогнозов (в будущем вы будете менять их здесь)
+        const forecastData = {
+            "Овен": "В этом месяце Овнам стоит сфокусироваться на карьере. Марс дает вам энергию для прорыва, но остерегайтесь конфликтов с начальством.",
+            "Телец": "Время замедлиться. Венера в вашем доме удовольствий советует потратить деньги на комфорт и красоту. Удачны покупки для дома.",
+            "Близнецы": "Меркурий благоволит обучению. Запишитесь на курсы или начните читать новую книгу. Возможны важные новости издалека.",
+            "Рак": "Фокус на семью и внутреннее состояние. Интуиция сейчас работает на максимум — доверяйте своим снам.",
+            "Лев": "Вы в центре внимания. Отличное время для презентации своих проектов. В личной жизни возможен яркий, но бурный роман.",
+            "Дева": "Наведите порядок в финансах. Месяц благоприятен для планирования бюджета и закрытия старых долгов. Здоровье требует внимания.",
+            "Весы": "Партнерство выходит на первый план. Если вы в ссоре — лучшее время для примирения. Одинокие Весы могут встретить судьбу.",
+            "Скорпион": "Трансформация продолжается. Отпускайте старое без сожаления. В работе возможен неожиданный поворот или смена деятельности.",
+            "Стрелец": "Время путешествий, как реальных, так и духовных. Расширяйте горизонты. Благоприятный период для юридических дел.",
+            "Козерог": "Карьера требует дисциплины. Ваши труды будут вознаграждены, но не ждите быстрых результатов. Терпение — ваш козырь.",
+            "Водолей": "Время креатива и свободы. Не бойтесь экспериментировать с имиджем. Друзья могут предложить интересный стартап.",
+            "Рыбы": "Месяц мистики и вдохновения. Творческим Рыбам будет везти. Избегайте мутных финансовых схем, проверяйте документы."
+        };
+
+        const modal = document.getElementById('modalOverlay');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalText = document.getElementById('modalText');
+
+        // Открытие прогноза
+        function openForecast(sign) {
+            modalTitle.innerText = sign;
+            modalText.innerText = forecastData[sign] || "Звезды пока молчат...";
+            modal.classList.add('active');
+        }
+
+        // Открытие статьи (пока заглушка)
+        function openArticle(title) {
+            alert('Здесь откроется полная статья: "' + title + '"');
+        }
+
+        // Закрытие окна
+        function closeModal() {
+            modal.classList.remove('active');
+        }
+
+        // Закрытие по клику вне окна
+        modal.addEventListener('click', function(e) {
+            if (e.target === modal) {
+                closeModal();
+            }
+        });
+    </script>
+</body>
+</html>
